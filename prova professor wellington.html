@@ -1,0 +1,72 @@
+<html>
+
+<head>
+    <title>calculadora de area quadrada</title>
+</head>
+<body>
+    <input id="meuInput1" type="number" placeholder="base">
+    <input id="meuInput2" type="number" placeholder="altura">
+    <button id="meuBotao" onclick="calcular()">calcular</button>
+    <div id="resultado">O resultado aparecerá aqui</div>
+    <div class="caixa-teste">
+        <h3>Painel de Testes</h3>
+        <button id="rodarTestes" onclick="testeUnitario()">Rodar Teste unitario</button>
+        <button id="rodarTestes" onclick="testeComponente()">Rodar Teste de componente</button>
+     <div id="resultadoteste"> o resultado do teste aparecera aqui</div>  
+     <div id="log" class="log-teste"></div>   
+     </div>
+    <script>
+        let resultado 
+        function calcular(operacao) {
+            const numero1 = (document.getElementById("meuInput1").value)
+            const numero2 = (document.getElementById("meuInput2").value)
+            const visor = document.getElementById("resultado");
+            if (numero1 ===""|| numero2 ==="") {
+                visor.innerHTML = "por favor preencha todos os campo!!!"    
+            return 
+            }
+            resultado = numero1 * numero2 + "²"
+       document.getElementById("resultado").innerHTML = "Resultado: " + resultado;
+        }
+        function testeUnitario(){
+              
+             const input1 = document.getElementById("meuInput1");
+            const input2 = document.getElementById("meuInput2");
+            const btncalcular = document.getElementById("meuBotao");
+            const visor = document.getElementById("resultado");
+
+            input1.value = '6';
+            input2.value = '5'; 
+            btncalcular.click()
+            log.innerHTML =""
+
+            if (visor.innerText === 'Resultado: 30') {
+                log.innerHTML += "<span class='passou'>[PASSOU]</span> teste unitario: o resultado deu 30² .<br>";
+            } else {
+                log.innerHTML += "<span class='falhou'>[FALHOU]</span> teste unitario: o resultado deu errado.<br>";
+            }
+            
+        }
+        function testeComponente(){
+            const input1 = document.getElementById("meuInput1");
+    const input2 = document.getElementById("meuInput2");
+    const btncalcular = document.getElementById("meuBotao");
+    const visor = document.getElementById("resultado");
+    const logContainer = document.getElementById("log");
+
+    input1.value = '';
+    input2.value = '';
+    btncalcular.click();
+     log.innerHTML =""        
+
+    if (visor.innerText === 'por favor preencha todos os campo!!!' || visor.innerText === 'O resultado aparecerá aqui') {
+       log.innerHTML += "<span class='passou'>[PASSOU]</span> teste de componente o visor impediu campo em branco   .<br>";
+            } else {
+                log.innerHTML += "<span class='falhou'>[FALHOU]</span> teste de componente o visor nao impediu.<br>";
+            }           
+}
+    </script>
+</body>
+
+</html>
+
